@@ -88,6 +88,16 @@ transforms and links against Jakarta Servlet 6.0, the bump is safe to merge.
    `v*` tag push and deploys to GitHub Packages
 4. Confirm the artifact resolves at
    `https://maven.pkg.github.com/eXist-db/jackrabbit-webdav-jakarta`
+5. Create a GitHub Release pointing at the tag so it appears on the
+   [Releases](https://github.com/eXist-db/jackrabbit-webdav-jakarta/releases)
+   page and is linkable from downstream issues/PRs:
+   ```sh
+   gh release create v2.22.3-jakarta-ee10 \
+     --title v2.22.3-jakarta-ee10 \
+     --notes "…"   # summarize upstream version, transform, Maven coordinates
+   ```
+   The Release is presentational only — the Maven artifact is already published
+   by step 3. Pass `--generate-notes` to seed notes from merged PRs if useful.
 
 `workflow_dispatch` is also wired up if you need to publish a SNAPSHOT manually.
 
